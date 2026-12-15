@@ -7,7 +7,7 @@ Requisito → decisão → componente/tática → como se verifica. A numeraçã
 | ID | Requisito | Decisão | Componentes | Verificação |
 |---|---|---|---|---|
 | RF01 | Cadastrar e manter pacientes (CPF válido e único – RN01) | — | `PacienteController`, `PacienteService`, `Cpf` (componente `validador-cpf` 1.0.0, ADR 0014) | `CpfTest` (no componente) |
-| RF02 | Cadastrar profissionais e especialidades | — | `ProfissionalController`, `ProfissionalService` | roteiro, etapa 6. **Limitação:** uma especialidade por profissional |
+| RF02 | Cadastrar profissionais com uma ou mais especialidades | ADR 0016 | `Profissional` (N:N com `Especialidade`), `ProfissionalService`, `ProfissionalController` | `ProfissionalTest` |
 | RF03 | Disponibilidade do profissional | ADR 0012 | `Disponibilidade`, `DisponibilidadeRepositorio`, `AgendaService`, `DisponibilidadeController` | `DisponibilidadeTest`, `DisponibilidadeAgendaTest` |
 | RF04 | Marcar consulta | ADR 0002 | `Consulta.agendar`, `AgendaService.agendar` | `AgendaServiceTest.agendaConsultaEAudita` |
 | RF05 | Remarcar/cancelar consulta (RN07) | ADR 0007 | `Consulta.remarcar`, `Consulta.cancelar`, `AgendaService` | `ConsultaTest.remarcaAgendada`, `ConsultaTest.regrasDeCancelamento`, `AgendaServiceTest.cancelamentoLiberaHorario` |

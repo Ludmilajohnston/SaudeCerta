@@ -68,7 +68,7 @@ public class CadastroFachadaImpl implements CadastroFachada {
     }
 
     private static ProfissionalResumo resumo(Profissional p) {
-        return new ProfissionalResumo(p.getId(), p.getNome(), p.getRegistro(), p.getEspecialidade().getNome(),
+        return new ProfissionalResumo(p.getId(), p.getNome(), p.getRegistro(), p.nomesDasEspecialidades(),
                 p.isAtivo());
     }
 }

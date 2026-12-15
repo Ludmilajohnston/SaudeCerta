@@ -79,11 +79,10 @@ function formulario(profissional, especialidades, aoSalvar) {
         <label>Registro no conselho
           <input name="registro" value="${profissional?.registro ?? ''}" maxlength="30" placeholder="CRM-PA 00000" required>
         </label>
-        <label>Especialidade
-          <select name="especialidadeId" required>
-            <option value="">Escolha</option>
+        <label>Especialidades <small>(Ctrl+clique para escolher várias)</small>
+          <select name="especialidadeIds" multiple size="4" required>
             ${especialidades.map((e) => html`
-              <option value="${e.id}" ${profissional?.especialidadeId === e.id ? 'selected' : ''}>${e.nome}</option>`)}
+              <option value="${e.id}" ${profissional?.especialidadeIds?.includes(e.id) ? 'selected' : ''}>${e.nome}</option>`)}
           </select>
         </label>
       </div>
@@ -100,7 +99,7 @@ function formulario(profissional, especialidades, aoSalvar) {
     form.addEventListener('submit', async (evento) => {
       evento.preventDefault();
       const dados = lerFormulario(form);
-      dados.especialidadeId = dados.especialidadeId ? Number(dados.especialidadeId) : null;
+      dados.especialidadeIds = [...form.elements.especialidadeIds.selectedOptions].map((o) => Number(o.value));
       dados.ativo = profissional ? form.elements.ativo.checked : true;
       try {
         if (profissional) {

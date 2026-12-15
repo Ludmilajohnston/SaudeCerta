@@ -77,7 +77,7 @@ public class DadosDeDemonstracao implements CommandLineRunner {
         Especialidade ortopedia = especialidades.save(new Especialidade("Ortopedia"));
 
         Profissional ana = profissionais.save(new Profissional("Dra. Ana Beatriz Moura", "CRM-PA 10482", clinica));
-        Profissional rafael = profissionais.save(new Profissional("Dr. Rafael Tavares", "CRM-PA 11937", cardio));
+        Profissional rafael = profissionais.save(new Profissional("Dr. Rafael Tavares", "CRM-PA 11937", cardio, clinica));
         Profissional helena = profissionais.save(new Profissional("Dra. Helena Pimentel", "CRM-PA 12760", pediatria));
         Profissional caio = profissionais.save(new Profissional("Dr. Caio Nogueira", "CRM-PA 13215", ortopedia));
 

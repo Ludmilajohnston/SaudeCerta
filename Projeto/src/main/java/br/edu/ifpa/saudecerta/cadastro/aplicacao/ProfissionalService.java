@@ -1,6 +1,7 @@
 package br.edu.ifpa.saudecerta.cadastro.aplicacao;
 
 import java.util.List;
+import java.util.Set;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -45,7 +46,7 @@ public class ProfissionalService {
         if (profissionais.existsByRegistro(registro)) {
             throw new ConflitoException("Já existe um profissional com o registro " + registro + ".");
         }
-        return profissionais.save(new Profissional(dados.nome().trim(), registro, especialidade(dados)));
+        return profissionais.save(new Profissional(dados.nome().trim(), registro, especialidades(dados)));
     }
 
     public Profissional alterar(Long id, ProfissionalDados dados) {
@@ -55,13 +56,18 @@ public class ProfissionalService {
         if (profissionais.existsByRegistroAndIdNot(registro, id)) {
             throw new ConflitoException("Outro profissional já usa o registro " + registro + ".");
         }
-        profissional.atualizar(dados.nome().trim(), registro, especialidade(dados),
+        profissional.atualizar(dados.nome().trim(), registro, especialidades(dados),
                 dados.ativo() == null || dados.ativo());
         return profissional;
     }
 
-    private Especialidade especialidade(ProfissionalDados dados) {
-        return especialidades.findById(dados.especialidadeId()).orElseThrow(
-                () -> new RecursoNaoEncontradoException("Especialidade " + dados.especialidadeId() + " não encontrada."));
+    /** Busca as especialidades informadas. A regra "ao menos uma" fica na entidade Profissional. */
+    private List<Especialidade> especialidades(ProfissionalDados dados) {
+        Set<Long> ids = dados.todasAsEspecialidades();
+        List<Especialidade> encontradas = especialidades.findAllById(ids);
+        if (encontradas.size() != ids.size()) {
+            throw new RecursoNaoEncontradoException("Especialidade não encontrada: " + ids + ".");
+        }
+        return encontradas;
     }
 }
