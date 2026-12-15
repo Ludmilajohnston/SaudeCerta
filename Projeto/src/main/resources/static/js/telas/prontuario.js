@@ -57,6 +57,10 @@ ${a.prescricoes?.length ? html`
   <h3>Prescrições</h3>
   ${listaPrescricoes(a.prescricoes)}
 ` : ''}
+${a.exames?.length ? html`
+  <h3>Exames solicitados</h3>
+  <ul>${a.exames.map((e) => html`<li>${e.tipoExame} <small>${e.status}</small></li>`)}</ul>
+` : ''}
         </li>`)}
     </ol>`;
 }

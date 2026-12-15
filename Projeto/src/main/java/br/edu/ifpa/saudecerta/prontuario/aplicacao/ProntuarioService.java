@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,7 +34,9 @@ public class ProntuarioService {
     private final Auditoria auditoria;
     private final Clock relogio;
     private final PrescricaoRepositorio prescricoes;
+    private final SolicitacaoDeExameRepositorio exames;
 
+    /** Sem repositorio de exames (usado nos testes antigos): o historico vem sem exames. */
     public ProntuarioService(
         AtendimentoRepositorio atendimentos,
         AgendaFachada agenda,
@@ -41,6 +44,18 @@ public class ProntuarioService {
         Auditoria auditoria,
         Clock relogio,
         PrescricaoRepositorio prescricoes) {
+    this(atendimentos, agenda, cadastro, auditoria, relogio, prescricoes, SolicitacaoDeExameRepositorio.vazio());
+}
+
+    @Autowired
+    public ProntuarioService(
+        AtendimentoRepositorio atendimentos,
+        AgendaFachada agenda,
+        CadastroFachada cadastro,
+        Auditoria auditoria,
+        Clock relogio,
+        PrescricaoRepositorio prescricoes,
+        SolicitacaoDeExameRepositorio exames) {
 
     this.atendimentos = atendimentos;
     this.agenda = agenda;
@@ -48,6 +63,7 @@ public class ProntuarioService {
     this.auditoria = auditoria;
     this.relogio = relogio;
     this.prescricoes = prescricoes;
+    this.exames = exames;
 }
 
     /**
@@ -141,6 +157,10 @@ public class ProntuarioService {
             prescricoes.doAtendimento(a.getId())
                     .stream()
                     .map(PrescricaoInfo::de)
+                    .toList(),
+            exames.doAtendimento(a.getId())
+                    .stream()
+                    .map(ExameInfo::de)
                     .toList());
 }
 
