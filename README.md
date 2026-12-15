@@ -1,6 +1,5 @@
 # SaúdeCerta
 
-HEAD
 Sistema de gestão de clínica usado como estudo de caso da disciplina **Desenvolvimento de Aplicações Multicamadas** (IFPA, 2026.2, turma da noite).
 
 É uma aplicação completa e pequena: API REST em Java/Spring Boot, banco relacional e interface web. Ela funciona, mas está **incompleta de propósito**: quatro funcionalidades respondem "missão pendente" e esperam pela sua equipe.
@@ -64,7 +63,6 @@ src/main/resources/static/   interface web
 src/test/java/               testes de domínio, de arquitetura e de integração
 docs/                        arquitetura, ADRs, rastreabilidade, requisições prontas
 ```
-=======
 ### Disciplina: Desenvolvimento de Aplicações Multicamadas
 
 ## Alunos
@@ -74,4 +72,20 @@ docs/                        arquitetura, ADRs, rastreabilidade, requisições p
 - Marielli Macedo
 - Ronaldo Ângelo
 
- d5285f1da7293165c7c0ee2b0e644164b3991f89
+
+## Como compilar tudo
+
+O repositório tem três projetos Maven, ligados pelo `pom.xml` da raiz:
+
+| Pasta | O que é |
+|---|---|
+| `componentes/validador-cpf` | componente reutilizável de CPF (PF-3, ADR 0014) |
+| `Projeto` | o SaúdeCerta |
+| `exemplos/verificador-cpf` | segundo projeto que reutiliza o componente |
+| `servicos/auditoria-servico` | serviço de auditoria extraído do monólito (PF-1, ADR 0015) |
+
+```
+mvn install                  # na raiz: compila e testa os três, na ordem certa
+cd Projeto
+mvn spring-boot:run          # sobe o SaúdeCerta em http://localhost:8080
+```

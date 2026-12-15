@@ -1,16 +1,20 @@
-package br.edu.ifpa.saudecerta.cadastro.modelo;
+package br.edu.ifpa.componentes.cpf;
 
-/** Regras do CPF: limpeza, digitos verificadores e mascara. */
+/**
+ * Regras do CPF: limpeza, digitos verificadores e mascara.
+ * Componente reutilizavel (PF-3): Java puro, sem Spring e sem dependencias.
+ */
 public final class Cpf {
 
     private Cpf() {
     }
 
-    /** Mantem apenas os digitos. */
+    /** Mantem apenas os digitos. Nulo vira texto vazio. */
     public static String limpar(String cpf) {
         return cpf == null ? "" : cpf.replaceAll("\\D", "");
     }
 
+    /** Aceita com ou sem mascara. Recusa tamanho errado e sequencias repetidas (111.111.111-11). */
     public static boolean valido(String cpf) {
         String d = limpar(cpf);
         if (d.length() != 11 || d.chars().distinct().count() == 1) {
@@ -28,6 +32,7 @@ public final class Cpf {
         return resto == 10 ? 0 : resto;
     }
 
+    /** 15881399803 -> 158.813.998-03. Se nao tiver 11 digitos, devolve o texto como veio. */
     public static String formatar(String cpf) {
         String d = limpar(cpf);
         if (d.length() != 11) {

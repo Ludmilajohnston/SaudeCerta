@@ -70,6 +70,7 @@ public class SecurityConfig {
                         // Interface web e documentacao
                         .requestMatchers("/", "/index.html", "/favicon.svg", "/css/**", "/js/**", "/error").permitAll()
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                        .requestMatchers("/actuator/health").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
 
                         // Prontuario: somente profissionais de saude
@@ -84,6 +85,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/pacientes/**").hasAnyRole(ADMIN, RECEPCAO)
                         .requestMatchers(HttpMethod.GET, "/api/profissionais/**", "/api/especialidades/**")
                         .hasAnyRole(ADMIN, RECEPCAO, PROFISSIONAL)
+                        .requestMatchers("/api/profissionais/*/disponibilidade/**").hasAnyRole(ADMIN, PROFISSIONAL)
                         .requestMatchers("/api/profissionais/**", "/api/especialidades/**").hasRole(ADMIN)
 
                         // Agenda

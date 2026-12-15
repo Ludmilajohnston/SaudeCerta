@@ -4,17 +4,19 @@ import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import br.edu.ifpa.saudecerta.auditoria.api.Auditoria;
 import br.edu.ifpa.saudecerta.auditoria.api.EventoDeAuditoria;
+import br.edu.ifpa.saudecerta.auditoria.config.AuditoriaAssincronaConfig;
 import br.edu.ifpa.saudecerta.auditoria.modelo.RegistroDeAuditoria;
 import br.edu.ifpa.saudecerta.auditoria.persistencia.RegistroDeAuditoriaRepository;
 
 /**
- * Auditoria SINCRONA, gravada no mesmo banco (ADR 0003).
+ * Auditoria ASSINCRONA (ADR 0013), gravada no mesmo banco em transacao propria.
  *
  * REQUIRES_NEW: o registro e gravado em transacao propria. Se a operacao de
  * negocio falhar e sofrer rollback, a trilha permanece - tentativas tambem
@@ -22,7 +24,7 @@ import br.edu.ifpa.saudecerta.auditoria.persistencia.RegistroDeAuditoriaReposito
  * responder. A alternativa assincrona por eventos e a missao PF-2.
  */
 @Service
-public class AuditoriaService implements Auditoria {
+public class AuditoriaService implements Auditoria, LeituraDaTrilha {
 
     private final RegistroDeAuditoriaRepository registros;
     private final Clock relogio;
@@ -33,6 +35,7 @@ public class AuditoriaService implements Auditoria {
     }
 
     @Override
+    @Async(AuditoriaAssincronaConfig.EXECUTOR)
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void registrar(EventoDeAuditoria evento) {
         registros.save(new RegistroDeAuditoria(LocalDateTime.now(relogio), limitar(evento.usuario(), 60),

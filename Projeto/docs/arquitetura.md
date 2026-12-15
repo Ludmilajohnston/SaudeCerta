@@ -92,7 +92,7 @@ As setas de dependência apontam para dentro. `Consulta` não importa Spring nem
 |---|---|---|
 | Autenticação | token JWT assinado (HS256), sem sessão no servidor | `seguranca`, ADR 0005 |
 | Autorização | perfis (RBAC) por rota + regra de "profissional responsável" no domínio | `SecurityConfig`, `Atendimento`, ADR 0004 |
-| Auditoria | registro síncrono em transação própria | `auditoria`, ADR 0003 |
+| Auditoria | registro assíncrono (`@Async`) em transação própria | `auditoria`, ADR 0013 |
 | Erros | Problem Details (RFC 9457) em um único ponto | `TratadorDeErros` |
 | Tempo | `Clock` injetado | `RelogioConfig` |
 | Observação das camadas | AOP + filtro HTTP | `compartilhado.raiox`, `docs/raio-x.md` |

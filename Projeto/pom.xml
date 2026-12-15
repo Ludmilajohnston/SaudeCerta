@@ -88,6 +88,15 @@
             <version>${archunit.version}</version>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>br.edu.ifpa</groupId>
+            <artifactId>validador-cpf</artifactId>
+            <version>1.0.0</version>
+        </dependency>
     </dependencies>
 
     <build>
