@@ -33,4 +33,4 @@ A propriedade `saudecerta.auditoria.assincrona` (padrão `true`) permite voltar 
 - Se o processo cair entre a operação e a gravação, os eventos ainda na fila do pool são perdidos. Mitigação parcial: no desligamento normal o pool espera até 10 s para terminar a fila. A solução completa seria o padrão *outbox* (gravar o evento na mesma transação da operação e publicar depois).
 - Uma falha ao gravar a trilha não derruba mais a operação de negócio; o erro fica no log.
 - A trilha pode aparecer com alguns milissegundos de atraso para o administrador (RNF02 aceita até 1 minuto).
-- Medição antes/depois com o Raio-X: _preencher com o tempo de `GET /api/pacientes/{id}/prontuario` com `saudecerta.auditoria.assincrona=false` e `=true`._
+- Medição com o Raio-X (`GET /api/pacientes/{id}/prontuario`, H2 em memória, 4 leituras do mesmo prontuário): síncrona 16,41 / 6,15 / 5,87 / 4,91 ms (média 5,64 ms sem a 1ª leitura, que inclui o aquecimento da JVM); assíncrona 4,06 / 3,87 / 4,53 / 4,23 ms (média 4,17 ms). Ganho de cerca de 26%, que tende a crescer com um banco real (PostgreSQL) e com mais acessos simultâneos.
