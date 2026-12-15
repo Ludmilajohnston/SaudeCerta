@@ -1,41 +1,37 @@
 # Matriz de rastreabilidade
 
-Requisito → decisão → componente/tática → como se verifica. Ao concluir uma missão, acrescente as linhas correspondentes.
+Requisito → decisão → componente/tática → como se verifica. A numeração segue o documento do estudo de caso (RF01–RF13, RNF01–RNF07).
 
 ## Requisitos funcionais
 
-| ID | Requisito | Componentes | Verificação |
-|---|---|---|---|
-| RF01 | Entrar com usuário e senha | `AuthController`, `AutenticacaoService` | `FluxoDaClinicaTest.recusaSenhaErrada` |
-| RF02 | Acesso conforme o perfil | `SecurityConfig` | `FluxoDaClinicaTest.prontuarioRestritoAProfissionais` |
-| RF03 | Manter pacientes (CPF válido e único) | `PacienteController`, `PacienteService`, `Cpf` | `CpfTest`; roteiro, etapa 2 |
-| RF04 | Manter profissionais e especialidades | `ProfissionalController`, `ProfissionalService` | roteiro, etapa 6 |
-| RNF05 | Regras de negócio testáveis sem infraestrutura | ADR 0002 | Domínio puro; portas e adaptadores; repositórios em memória; Clock fixo | ArquiteturaTest; testes de domínio; AgendaServiceTest; ProntuarioServiceTest; docs/e3-6-testes-sem-banco.md |
-| RF06 | Agendar consulta sem conflito de horário, inclusive sob concorrência | ADR 0011; `Consulta.agendar`, `Consulta.conflitaCom`, `AgendaService.agendar`, `ConsultaRepositorioJpa`, `BloqueioAgendaRepository` | `ConsultaTest`; `FluxoDaClinicaTest.agendaEDetectaConflito`; `AgendaConcorrenciaTest` |
-| RF07 | Confirmar a chegada do paciente | `Consulta.confirmarChegada` | `ConsultaTest.cicloDeVida` |
-| RF08 | Cancelar consulta com motivo | `Consulta.cancelar` | `ConsultaTest.regrasDeCancelamento` |
-| RF09 | Resumo do dia | `PainelService` | roteiro, etapa 1 |
-| RF10 | Iniciar atendimento (só o profissional da consulta, após a chegada) | `ProntuarioService.iniciar`, `Consulta.iniciarAtendimento` | `ConsultaTest.atendimentoExigeChegada` |
-| RF11 | Registrar queixa, evolução e conduta | `Atendimento.registrar` | `AtendimentoTest` |
-| RF12 | Finalizar atendimento, que passa a ser imutável | `Atendimento.finalizar` | `AtendimentoTest.finalizadoEhImutavel` |
-| RF13 | Consultar o histórico clínico do paciente | `ProntuarioService.doPaciente` | `FluxoDaClinicaTest.prontuarioRestritoAProfissionais` |
-| RF14 | Consultar a trilha de auditoria | `AuditoriaController`, `AuditoriaService` | `FluxoDaClinicaTest.leituraDeProntuarioEhAuditada` |
-| RF15 | Remarcar consulta sem conflito de horário, preservando sua identidade e registrando a alteração na auditoria | ADR 0007; ADR 0001; `Consulta.remarcar`, `AgendaService.remarcar`, `AgendaController`, `ConsultaRepositorioJpa`, `AuditoriaService`, `agenda.js` | `ConsultaTest`; `FluxoDaClinicaTest.remarcaConsultaEAudita`; `FluxoDaClinicaTest.remarcacaoRecusaConflitoProfissional`; `FluxoDaClinicaTest.remarcacaoRecusaConflitoPaciente`; `FluxoDaClinicaTest.remarcaConsultaConfirmada`; teste manual da interface |
-| RF16 | Prescrever medicamentos | `ProntuarioController`, `ProntuarioService`, `Prescricao`, `PrescricaoRepositorio`, `PrescricaoRepositorioJpa`, `prontuario.js` — missão E3-2 implementada (ADR 0008) | `PrescricaoTest`, `FluxoDaClinicaTest` e testes manuais |
-| RF17 | Relatórios de consultas | missão E3-3 | — |
-| RF18 | Portal do paciente | missão E3-4 | — |
+| ID | Requisito | Decisão | Componentes | Verificação |
+|---|---|---|---|---|
+| RF01 | Cadastrar e manter pacientes (CPF válido e único – RN01) | — | `PacienteController`, `PacienteService`, `Cpf` | `CpfTest` |
+| RF02 | Cadastrar profissionais e especialidades | — | `ProfissionalController`, `ProfissionalService` | roteiro, etapa 6. **Limitação:** uma especialidade por profissional |
+| RF03 | Disponibilidade do profissional | ADR 0002 | `AgendaService.horariosLivres` | `AgendaServiceTest.consultaOcupadaNaoApareceNosHorariosLivres`. **Limitação:** grade fixa 07h–19h para todos |
+| RF04 | Marcar consulta | ADR 0002 | `Consulta.agendar`, `AgendaService.agendar` | `AgendaServiceTest.agendaConsultaEAudita` |
+| RF05 | Remarcar/cancelar consulta (RN07) | ADR 0007 | `Consulta.remarcar`, `Consulta.cancelar`, `AgendaService` | `ConsultaTest.remarcaAgendada`, `ConsultaTest.regrasDeCancelamento`, `AgendaServiceTest.cancelamentoLiberaHorario` |
+| RF06 | Impedir conflito de horário (RN02), inclusive sob concorrência | ADR 0011 | `Consulta.conflitaCom`, `BloqueioAgendaRepository` | `FluxoDaClinicaTest.agendaEDetectaConflito`, `AgendaConcorrenciaTest.impedeAgendamentoSimultaneo` |
+| RF07 | Registrar atendimento no prontuário (RN03, RN05) | ADR 0002 | `Atendimento.registrar`, `Atendimento.finalizar`, `ProntuarioService` | `ProntuarioServiceTest.registraEvolucaoClinica`, `AtendimentoTest.finalizadoEhImutavel`, `ConsultaTest.atendimentoExigeChegada` |
+| RF08 | Emitir prescrição (RN04) | ADR 0008 | `Prescricao`, `PrescricaoRepositorio`, `ProntuarioController` | `PrescricaoTest`, `FluxoDaClinicaTest.fluxoCompletoDePrescricao` |
+| RF09 | Solicitar exames (RN04) | ADR 0002 | `SolicitacaoDeExame`, `SolicitacaoDeExameRepositorio`, `ExameService`, `ExameController` | `SolicitacaoDeExameTest` |
+| RF10 | Consultar histórico do paciente | ADR 0006 | `ProntuarioService.doPaciente` | `ProntuarioServiceTest.consultaHistoricoDoPacienteEAudita` |
+| RF11 | Autenticar usuários e aplicar perfis (RN06) | ADR 0004, ADR 0005, ADR 0010 | `AuthController`, `SecurityConfig`, `PortalController` | `FluxoDaClinicaTest.recusaSenhaErrada`, `FluxoDaClinicaTest.prontuarioRestritoAProfissionais`, `PortalDoPacienteTest.naoAcessaConsultaDeOutroPaciente`, `ConsultaPortalTest.pertenceSomenteAoProprioPaciente` |
+| RF12 | Registrar auditoria de acesso ao prontuário | ADR 0003 | `Auditoria`, `AuditoriaService` | `FluxoDaClinicaTest.leituraDeProntuarioEhAuditada` |
+| RF13 | Gerar relatórios | ADR 0009 | `PainelService.relatorioDeConsultas`, `PeriodoDoRelatorio` | `PeriodoDoRelatorioTest.recusaPeriodoMaiorQueUmAno` |
+
+Funções além do documento: confirmar chegada do paciente (`Consulta.confirmarChegada`), resumo do dia (`PainelService`), portal do paciente (ADR 0010).
 
 ## Requisitos não funcionais
 
-| ID | Requisito | Decisão | Componente / tática | Verificação |
+| ID | Atributo | Decisão | Componente / tática | Verificação |
 |---|---|---|---|---|
-| RNF01 | Dados de saúde só para quem precisa (LGPD) | ADR 0004 | RBAC por rota; administrador não lê prontuário | `prontuarioRestritoAProfissionais` |
-| RNF02 | Todo acesso ao prontuário é auditável | ADR 0003 | `Auditoria.registrar` em leitura e escrita; transação própria | `leituraDeProntuarioEhAuditada` |
-| RNF03 | Senhas nunca em claro | ADR 0005 | hash BCrypt; token assinado | revisão de `Usuario` e `SecurityConfig` |
-| RNF04 | Novos módulos sem impacto no núcleo | ADR 0001 | módulos com pacote `api`; sem ciclos | `ArquiteturaTest` (regras de módulo) |
-| RNF05 | Regras de negócio testáveis sem infraestrutura | ADR 0002 | domínio puro; portas e adaptadores | `ArquiteturaTest.dominio_nao_conhece_framework...`; testes de domínio |
-| RNF06 | Busca de paciente e abertura de prontuário em menos de 2 s | — | consultas simples; junção de nomes em lote (`AgendaService.detalhar`) | Raio-X (medição manual). **Lacuna:** não há teste automatizado de desempenho |
-| RNF07 | Agenda disponível no horário da clínica | — | **Lacuna:** processo único, banco em memória | discutir em aula; relacionar com PF-1 |
-| RNF08 | Recepção opera com poucos cliques | ADR 0007 (remarcação) | Agendamento a partir da grade e remarcação por formulário com horários disponíveis | roteiro, etapa 3; teste manual da interface da missão E3-1 |
+| RNF01 | Segurança/Privacidade | ADR 0004 | RBAC por rota; administrador e recepção não leem prontuário | `FluxoDaClinicaTest.prontuarioRestritoAProfissionais` |
+| RNF02 | Auditabilidade | ADR 0003 | `Auditoria.registrar` em leitura e escrita | `FluxoDaClinicaTest.leituraDeProntuarioEhAuditada` |
+| RNF03 | Desempenho (busca < 2 s) | — | consultas simples; junção de nomes em lote | Raio-X (medição manual). **Limitação:** sem paginação/índice |
+| RNF04 | Disponibilidade | — | healthcheck (`/actuator/health`) | `curl http://localhost:8080/actuator/health`. **Limitação:** processo único |
+| RNF05 | Modificabilidade | ADR 0001, ADR 0002 | módulos com pacote `api`; sem ciclos | `ArquiteturaTest` |
+| RNF06 | Usabilidade (≤ 1 min, ≤ 5 cliques) | ADR 0007 | agendamento a partir da grade de horários livres | roteiro, etapa 3 (teste manual) |
+| RNF07 | Segurança de credenciais | ADR 0005 | hash BCrypt; token assinado | revisão de `Usuario` e `SecurityConfig` |
 
-As lacunas estão registradas de propósito: uma matriz honesta mostra também o que ainda não é atendido.
+As limitações estão registradas de propósito: uma matriz honesta mostra também o que ainda não é atendido.
