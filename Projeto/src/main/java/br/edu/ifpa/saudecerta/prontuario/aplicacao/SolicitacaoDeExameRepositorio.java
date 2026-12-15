@@ -13,4 +13,24 @@ public interface SolicitacaoDeExameRepositorio {
     Optional<SolicitacaoDeExame> buscarPorId(Long id);
 
     List<SolicitacaoDeExame> doAtendimento(Long atendimentoId);
+
+    /** Repositorio sem nenhum exame. Util em testes que nao tratam de exames. */
+    static SolicitacaoDeExameRepositorio vazio() {
+        return new SolicitacaoDeExameRepositorio() {
+            @Override
+            public SolicitacaoDeExame salvar(SolicitacaoDeExame solicitacao) {
+                throw new UnsupportedOperationException("Repositório de exames vazio.");
+            }
+
+            @Override
+            public Optional<SolicitacaoDeExame> buscarPorId(Long id) {
+                return Optional.empty();
+            }
+
+            @Override
+            public List<SolicitacaoDeExame> doAtendimento(Long atendimentoId) {
+                return List.of();
+            }
+        };
+    }
 }

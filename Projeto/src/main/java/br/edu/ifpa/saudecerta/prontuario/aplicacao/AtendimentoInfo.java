@@ -16,5 +16,6 @@ public record AtendimentoInfo(
         String evolucao,
         String conduta,
         String status,
-        List<PrescricaoInfo> prescricoes) {
+        List<PrescricaoInfo> prescricoes,
+        List<ExameInfo> exames) {
 }

@@ -15,7 +15,7 @@ Requisito → decisão → componente/tática → como se verifica. A numeraçã
 | RF07 | Registrar atendimento no prontuário (RN03, RN05) | ADR 0002 | `Atendimento.registrar`, `Atendimento.finalizar`, `ProntuarioService` | `ProntuarioServiceTest.registraEvolucaoClinica`, `AtendimentoTest.finalizadoEhImutavel`, `ConsultaTest.atendimentoExigeChegada` |
 | RF08 | Emitir prescrição (RN04) | ADR 0008 | `Prescricao`, `PrescricaoRepositorio`, `ProntuarioController` | `PrescricaoTest`, `FluxoDaClinicaTest.fluxoCompletoDePrescricao` |
 | RF09 | Solicitar exames (RN04) | ADR 0002 | `SolicitacaoDeExame`, `SolicitacaoDeExameRepositorio`, `ExameService`, `ExameController` | `SolicitacaoDeExameTest` |
-| RF10 | Consultar histórico do paciente | ADR 0006 | `ProntuarioService.doPaciente` | `ProntuarioServiceTest.consultaHistoricoDoPacienteEAudita` |
+| RF10 | Consultar histórico do paciente (atendimentos, prescrições e exames) | ADR 0006 | `ProntuarioService.doPaciente`, `AtendimentoInfo.exames` | `ProntuarioServiceTest.consultaHistoricoDoPacienteEAudita` |
 | RF11 | Autenticar usuários e aplicar perfis (RN06) | ADR 0004, ADR 0005, ADR 0010 | `AuthController`, `SecurityConfig`, `PortalController` | `FluxoDaClinicaTest.recusaSenhaErrada`, `FluxoDaClinicaTest.prontuarioRestritoAProfissionais`, `PortalDoPacienteTest.naoAcessaConsultaDeOutroPaciente`, `ConsultaPortalTest.pertenceSomenteAoProprioPaciente` |
 | RF12 | Registrar auditoria de acesso ao prontuário | ADR 0013 | `Auditoria`, `AuditoriaService` | `FluxoDaClinicaTest.leituraDeProntuarioEhAuditada` |
 | RF13 | Gerar relatórios | ADR 0009 | `PainelService.relatorioDeConsultas`, `PeriodoDoRelatorio` | `PeriodoDoRelatorioTest.recusaPeriodoMaiorQueUmAno` |
