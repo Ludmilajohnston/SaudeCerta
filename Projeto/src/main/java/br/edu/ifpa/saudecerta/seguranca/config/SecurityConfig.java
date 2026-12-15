@@ -85,6 +85,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/pacientes/**").hasAnyRole(ADMIN, RECEPCAO)
                         .requestMatchers(HttpMethod.GET, "/api/profissionais/**", "/api/especialidades/**")
                         .hasAnyRole(ADMIN, RECEPCAO, PROFISSIONAL)
+                        .requestMatchers("/api/profissionais/*/disponibilidade/**").hasAnyRole(ADMIN, PROFISSIONAL)
                         .requestMatchers("/api/profissionais/**", "/api/especialidades/**").hasRole(ADMIN)
 
                         // Agenda

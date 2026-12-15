@@ -11,20 +11,24 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.time.DayOfWeek;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import br.edu.ifpa.saudecerta.agenda.api.AgendaFachada;
 import br.edu.ifpa.saudecerta.agenda.api.ConsultaInfo;
 import br.edu.ifpa.saudecerta.agenda.dominio.Consulta;
+import br.edu.ifpa.saudecerta.agenda.dominio.Disponibilidade;
 import br.edu.ifpa.saudecerta.auditoria.api.Auditoria;
 import br.edu.ifpa.saudecerta.auditoria.api.EventoDeAuditoria;
 import br.edu.ifpa.saudecerta.cadastro.api.CadastroFachada;
 import br.edu.ifpa.saudecerta.cadastro.api.PacienteResumo;
 import br.edu.ifpa.saudecerta.cadastro.api.ProfissionalResumo;
+import br.edu.ifpa.saudecerta.compartilhado.erro.AcessoNegadoException;
 import br.edu.ifpa.saudecerta.compartilhado.erro.ConflitoException;
 import br.edu.ifpa.saudecerta.compartilhado.erro.RecursoNaoEncontradoException;
 import br.edu.ifpa.saudecerta.compartilhado.erro.RegraDeNegocioException;
+import br.edu.ifpa.saudecerta.seguranca.api.Perfil;
 import br.edu.ifpa.saudecerta.seguranca.api.UsuarioLogado;
 
 /**
@@ -39,13 +43,22 @@ public class AgendaService implements AgendaFachada {
     private final CadastroFachada cadastro;
     private final Auditoria auditoria;
     private final Clock relogio;
+    private final DisponibilidadeRepositorio disponibilidades;
 
+    /** Sem faixas de disponibilidade: vale o horario geral da clinica (usado nos testes antigos). */
     public AgendaService(ConsultaRepositorio consultas, CadastroFachada cadastro, Auditoria auditoria,
             Clock relogio) {
+        this(consultas, cadastro, auditoria, relogio, DisponibilidadeRepositorio.vazio());
+    }
+
+    @Autowired
+    public AgendaService(ConsultaRepositorio consultas, CadastroFachada cadastro, Auditoria auditoria,
+            Clock relogio, DisponibilidadeRepositorio disponibilidades) {
         this.consultas = consultas;
         this.cadastro = cadastro;
         this.auditoria = auditoria;
         this.relogio = relogio;
+        this.disponibilidades = disponibilidades;
     }
 
     public ConsultaInfo agendar(NovaConsulta pedido, UsuarioLogado quem) {
@@ -59,6 +72,7 @@ public class AgendaService implements AgendaFachada {
 
         Consulta nova = Consulta.agendar(paciente.id(), profissional.id(), pedido.inicio(), pedido.observacao(),
                 LocalDateTime.now(relogio));
+        exigirDisponibilidade(profissional.id(), nova.getInicio());
 
         LocalDate dia = nova.getInicio().toLocalDate();
         if (consultas.doProfissionalNoDia(profissional.id(), dia).stream().anyMatch(nova::conflitaCom)) {
@@ -129,6 +143,7 @@ public class AgendaService implements AgendaFachada {
 
         // Aplica as regras de negócio do domínio.
         consulta.remarcar(novoInicio, LocalDateTime.now(relogio));
+        exigirDisponibilidade(consulta.getProfissionalId(), consulta.getInicio());
 
         LocalDate dia = consulta.getInicio().toLocalDate();
 
@@ -177,14 +192,72 @@ public class AgendaService implements AgendaFachada {
                 .map(c -> c.getInicio().toLocalTime())
                 .collect(Collectors.toSet());
         LocalDateTime agora = LocalDateTime.now(relogio);
+        List<Disponibilidade> faixas = disponibilidades.doProfissional(profissionalId);
         List<LocalTime> livres = new ArrayList<>();
         for (LocalTime h = Consulta.ABERTURA; h.isBefore(Consulta.FECHAMENTO); h = h
                 .plusMinutes(Consulta.DURACAO_MINUTOS)) {
-            if (!ocupados.contains(h) && data.atTime(h).isAfter(agora)) {
+            if (!ocupados.contains(h) && data.atTime(h).isAfter(agora) && atende(faixas, data.atTime(h))) {
                 livres.add(h);
             }
         }
         return livres;
+    }
+
+    // ---- Disponibilidade do profissional (RF03) ----
+
+    @Transactional(readOnly = true)
+    public List<DisponibilidadeInfo> disponibilidadeDo(Long profissionalId) {
+        return disponibilidades.doProfissional(profissionalId).stream().map(DisponibilidadeInfo::de).toList();
+    }
+
+    public DisponibilidadeInfo definirDisponibilidade(Long profissionalId, DayOfWeek dia, LocalTime inicio,
+            LocalTime fim, UsuarioLogado quem) {
+        exigirPermissaoSobreAgenda(profissionalId, quem);
+        ProfissionalResumo profissional = cadastro.profissional(profissionalId)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Profissional " + profissionalId + " não encontrado."));
+        Disponibilidade nova = Disponibilidade.criar(profissionalId, dia, inicio, fim);
+        if (disponibilidades.doProfissional(profissionalId).stream().anyMatch(nova::sobrepoe)) {
+            throw new ConflitoException("Essa faixa se sobrepõe a outra já cadastrada para " + profissional.nome() + ".");
+        }
+        Disponibilidade salva = disponibilidades.salvar(nova);
+        auditarAgenda(quem, "DISPONIBILIDADE_DEFINIDA", profissionalId,
+                profissional.nome() + ": " + dia + " " + inicio + "-" + fim);
+        return DisponibilidadeInfo.de(salva);
+    }
+
+    public void removerDisponibilidade(Long profissionalId, Long faixaId, UsuarioLogado quem) {
+        exigirPermissaoSobreAgenda(profissionalId, quem);
+        Disponibilidade faixa = disponibilidades.buscarPorId(faixaId)
+                .filter(f -> f.getProfissionalId().equals(profissionalId))
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Faixa " + faixaId + " não encontrada."));
+        disponibilidades.remover(faixaId);
+        auditarAgenda(quem, "DISPONIBILIDADE_REMOVIDA", profissionalId,
+                faixa.getDiaSemana() + " " + faixa.getHoraInicio() + "-" + faixa.getHoraFim());
+    }
+
+    /** Se o profissional tem faixas cadastradas, a consulta precisa caber em uma delas. */
+    private void exigirDisponibilidade(Long profissionalId, LocalDateTime inicio) {
+        if (!atende(disponibilidades.doProfissional(profissionalId), inicio)) {
+            throw new RegraDeNegocioException("Horário fora da disponibilidade do profissional.");
+        }
+    }
+
+    /** Sem faixas cadastradas vale o horario geral da clinica (ADR 0012). */
+    private static boolean atende(List<Disponibilidade> faixas, LocalDateTime inicio) {
+        return faixas.isEmpty() || faixas.stream().anyMatch(f -> f.cobre(inicio));
+    }
+
+    private static void exigirPermissaoSobreAgenda(Long profissionalId, UsuarioLogado quem) {
+        boolean admin = quem.perfil() == Perfil.ADMIN;
+        boolean propria = quem.perfil() == Perfil.PROFISSIONAL && profissionalId.equals(quem.profissionalId());
+        if (!admin && !propria) {
+            throw new AcessoNegadoException("Só o administrador ou o próprio profissional altera a disponibilidade.");
+        }
+    }
+
+    private void auditarAgenda(UsuarioLogado quem, String acao, Long profissionalId, String detalhe) {
+        auditoria.registrar(new EventoDeAuditoria(quem.login(), quem.perfil().name(), acao, "Disponibilidade",
+                profissionalId, null, detalhe));
     }
 
     // ---- AgendaFachada (uso por outros modulos) ----

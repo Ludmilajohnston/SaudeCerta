@@ -8,7 +8,7 @@ Requisito → decisão → componente/tática → como se verifica. A numeraçã
 |---|---|---|---|---|
 | RF01 | Cadastrar e manter pacientes (CPF válido e único – RN01) | — | `PacienteController`, `PacienteService`, `Cpf` | `CpfTest` |
 | RF02 | Cadastrar profissionais e especialidades | — | `ProfissionalController`, `ProfissionalService` | roteiro, etapa 6. **Limitação:** uma especialidade por profissional |
-| RF03 | Disponibilidade do profissional | ADR 0002 | `AgendaService.horariosLivres` | `AgendaServiceTest.consultaOcupadaNaoApareceNosHorariosLivres`. **Limitação:** grade fixa 07h–19h para todos |
+| RF03 | Disponibilidade do profissional | ADR 0012 | `Disponibilidade`, `DisponibilidadeRepositorio`, `AgendaService`, `DisponibilidadeController` | `DisponibilidadeTest`, `DisponibilidadeAgendaTest` |
 | RF04 | Marcar consulta | ADR 0002 | `Consulta.agendar`, `AgendaService.agendar` | `AgendaServiceTest.agendaConsultaEAudita` |
 | RF05 | Remarcar/cancelar consulta (RN07) | ADR 0007 | `Consulta.remarcar`, `Consulta.cancelar`, `AgendaService` | `ConsultaTest.remarcaAgendada`, `ConsultaTest.regrasDeCancelamento`, `AgendaServiceTest.cancelamentoLiberaHorario` |
 | RF06 | Impedir conflito de horário (RN02), inclusive sob concorrência | ADR 0011 | `Consulta.conflitaCom`, `BloqueioAgendaRepository` | `FluxoDaClinicaTest.agendaEDetectaConflito`, `AgendaConcorrenciaTest.impedeAgendamentoSimultaneo` |
