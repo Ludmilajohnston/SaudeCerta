@@ -2,7 +2,7 @@
 
 Sistema de gestão de clínica usado como estudo de caso da disciplina **Desenvolvimento de Aplicações Multicamadas** (IFPA, 2026.2, turma da noite).
 
-É uma aplicação completa e pequena: API REST em Java/Spring Boot, banco relacional e interface web. Ela funciona, mas está **incompleta de propósito**: quatro funcionalidades respondem "missão pendente" e esperam pela sua equipe.
+É uma aplicação pequena e completa: API REST em Java/Spring Boot, banco relacional e interface web. Os requisitos do estudo de caso estão implementados; as limitações conhecidas estão em `docs/rastreabilidade.md`.
 
 > Todas as pessoas, CPFs e registros clínicos dos dados de demonstração são fictícios. O projeto é material de aula e não deve ser usado com dados reais.
 
@@ -18,14 +18,14 @@ Sistema de gestão de clínica usado como estudo de caso da disciplina **Desenvo
 mvn spring-boot:run
 ```
 
-Depois abra <http://localhost:8080>. Requisitos: JDK 17 ou mais novo e Maven (ou uma IDE que já traga o Maven). Detalhes e solução de problemas no roteiro.
+Antes, na raiz do repositório, rode `mvn install` uma vez (instala o componente de CPF). Depois abra <http://localhost:8080>. Requisitos: JDK 17 ou mais novo e Maven (ou uma IDE que já traga o Maven). Detalhes e solução de problemas no roteiro.
 
 | Usuário | Perfil | O que enxerga |
 |---|---|---|
 | `recepcao` | Recepção | agenda, pacientes |
 | `ana`, `rafael` | Profissional de saúde | atendimentos do dia, prontuário |
 | `admin` | Administração | profissionais, auditoria |
-| `joana` | Paciente | portal (missão E3-4) |
+| `joana` | Paciente | portal (minhas consultas) |
 
 Senha de todos: `saude123`.
 
@@ -45,7 +45,7 @@ Java 17+, Spring Boot 3.5 (Web, Data JPA, Validation, Security com JWT, AOP), H2
 | Decisões e tradeoffs | `docs/adr/` |
 | Rastreabilidade requisito → decisão → componente → teste | `docs/rastreabilidade.md` |
 | Arquitetura verificada por teste | `ArquiteturaTest` (ArchUnit) |
-| Base para serviços e reutilização (Projeto Final) | pacotes `api` de cada módulo; missões PF |
+| Base para serviços e reutilização (Projeto Final) | `../servicos/auditoria-servico` (ADR 0015), `../componentes/validador-cpf` (ADR 0014) |
 
 ## Estrutura
 
@@ -63,12 +63,3 @@ src/main/resources/static/   interface web
 src/test/java/               testes de domínio, de arquitetura e de integração
 docs/                        arquitetura, ADRs, rastreabilidade, requisições prontas
 ```
-### Disciplina: Desenvolvimento de Aplicações Multicamadas
-
-## Alunos
-
-- Júlia Rodrigues
-- Ludmila Johnston
-- Marielli Macedo
-- Ronaldo Ângelo
-

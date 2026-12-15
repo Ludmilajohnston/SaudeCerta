@@ -50,12 +50,13 @@ Usuários (senha de todos: `saude123`): `recepcao`, `ana` e `rafael` (profission
 1. Confirmar chegada (recepção) → `ana` inicia o atendimento.
 2. Registrar queixa, evolução e conduta (RF07).
 3. Emitir prescrição (RF08); tentar um medicamento dos alertas do paciente → recusado (422).
-4. Solicitar exame pelo Swagger: `POST /api/atendimentos/{id}/exames` (RF09, RN04).
+4. Solicitar exame pelo Swagger: `POST /api/atendimentos/{id}/exames` (RF09, RN04); ele aparece no histórico do paciente (RF10).
 5. Finalizar: o atendimento fica imutável (RN05).
 6. Mostrar o **Raio-X** no rodapé: a requisição passando pelas camadas.
 
 ### 2.4 Segurança (1 min)
 
+- `admin` → Profissionais: o Dr. Rafael tem Cardiologia e Clínica Geral (RF02, ADR 0016).
 - `admin` tenta abrir prontuário → negado (RNF01, ADR 0004).
 - `joana` entra no portal e só vê as próprias consultas (RN06, ADR 0010).
 

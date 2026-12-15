@@ -30,7 +30,3 @@ Opção 2. Os módulos chamam `Auditoria.registrar(...)`; o `AuditoriaService` g
 - A trilha pode conter uma ação cujo efeito foi desfeito por rollback; por isso o texto registra a intenção.
 - Cada operação auditada paga a latência de uma escrita extra (visível no Raio-X).
 - Sob muita carga, o segundo uso de conexão por requisição pressiona o pool.
-
-## Relação com a E2
-
-O documento da E2 (ADR-002) propõe auditoria assíncrona por eventos como objetivo. No protótipo (E3) ela é síncrona, conforme esta ADR; a versão assíncrona é implementada no Projeto Final e substituirá esta decisão.

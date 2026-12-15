@@ -20,8 +20,8 @@ import br.edu.ifpa.saudecerta.auditoria.persistencia.RegistroDeAuditoriaReposito
  *
  * REQUIRES_NEW: o registro e gravado em transacao propria. Se a operacao de
  * negocio falhar e sofrer rollback, a trilha permanece - tentativas tambem
- * interessam. O custo: cada operacao auditada faz uma escrita a mais antes de
- * responder. A alternativa assincrona por eventos e a missao PF-2.
+ * interessam. Com @Async a gravacao roda fora da requisicao; no modo remoto
+ * (ADR 0015) esta classe vira a reserva local do servico de auditoria.
  */
 @Service
 public class AuditoriaService implements Auditoria, LeituraDaTrilha {
