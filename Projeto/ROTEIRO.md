@@ -1,5 +1,7 @@
 # Roteiro do SaúdeCerta
 
+> **Situação atual:** todas as missões (E3-1 a E3-6 e PF-1 a PF-4) foram concluídas. Este arquivo é o material original da disciplina; onde ele fala em "missão pendente" ou em resposta 501, hoje a funcionalidade já existe. Veja `docs/rastreabilidade.md` e as ADRs 0007 a 0016.
+
 Este roteiro tem três partes. Na **Parte A** você coloca a aplicação para rodar no seu computador. Na **Parte B** você usa o sistema como cada tipo de usuário e confere, um a um, os requisitos funcionais. Na **Parte C** você olha por dentro: camadas, API, testes e regras de arquitetura.
 
 Faça na ordem. Cada etapa da Parte B tem três blocos: **Faça** (os passos), **Observe** (o que deve acontecer) e **Responda** (perguntas para anotar e levar para a aula).

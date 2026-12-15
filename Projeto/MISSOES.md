@@ -1,5 +1,7 @@
 # Missões da equipe
 
+> **Situação atual:** todas as missões (E3-1 a E3-6 e PF-1 a PF-4) foram concluídas. Este arquivo é o material original da disciplina; onde ele fala em "missão pendente" ou em resposta 501, hoje a funcionalidade já existe. Veja `docs/rastreabilidade.md` e as ADRs 0007 a 0016.
+
 O SaúdeCerta chega funcionando, mas incompleto. Cada missão abaixo é uma parte que falta. Os pontos de entrada já existem no código: procure por `MISSAO` ou por `MissaoPendenteException`.
 
 O professor define quais missões são obrigatórias e os prazos. As missões **E3** pertencem ao protótipo (camadas + API REST); as **PF**, ao Projeto Final (serviços e reutilização).
