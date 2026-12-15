@@ -24,7 +24,7 @@ import br.edu.ifpa.saudecerta.auditoria.persistencia.RegistroDeAuditoriaReposito
  * responder. A alternativa assincrona por eventos e a missao PF-2.
  */
 @Service
-public class AuditoriaService implements Auditoria {
+public class AuditoriaService implements Auditoria, LeituraDaTrilha {
 
     private final RegistroDeAuditoriaRepository registros;
     private final Clock relogio;

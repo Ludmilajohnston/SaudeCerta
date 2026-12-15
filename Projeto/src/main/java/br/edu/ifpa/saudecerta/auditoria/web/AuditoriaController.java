@@ -7,16 +7,16 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.edu.ifpa.saudecerta.auditoria.aplicacao.AuditoriaService;
+import br.edu.ifpa.saudecerta.auditoria.aplicacao.LeituraDaTrilha;
 import br.edu.ifpa.saudecerta.auditoria.modelo.RegistroDeAuditoria;
 
 @RestController
 @RequestMapping("/api/auditoria")
 public class AuditoriaController {
 
-    private final AuditoriaService auditoria;
+    private final LeituraDaTrilha auditoria;
 
-    public AuditoriaController(AuditoriaService auditoria) {
+    public AuditoriaController(LeituraDaTrilha auditoria) {
         this.auditoria = auditoria;
     }
 

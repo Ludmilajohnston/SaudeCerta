@@ -27,7 +27,7 @@ Funções além do documento: confirmar chegada do paciente (`Consulta.confirmar
 | ID | Atributo | Decisão | Componente / tática | Verificação |
 |---|---|---|---|---|
 | RNF01 | Segurança/Privacidade | ADR 0004 | RBAC por rota; administrador e recepção não leem prontuário | `FluxoDaClinicaTest.prontuarioRestritoAProfissionais` |
-| RNF02 | Auditabilidade | ADR 0013 | `Auditoria.registrar` em leitura e escrita | `FluxoDaClinicaTest.leituraDeProntuarioEhAuditada` |
+| RNF02 | Auditabilidade | ADR 0013, ADR 0015 | `Auditoria.registrar` em leitura e escrita | `FluxoDaClinicaTest.leituraDeProntuarioEhAuditada`, `AuditoriaRemotaTest`, `EventoControllerTest` |
 | RNF03 | Desempenho (busca < 2 s) | — | consultas simples; junção de nomes em lote | Raio-X (medição manual). **Limitação:** sem paginação/índice |
 | RNF04 | Disponibilidade | — | healthcheck (`/actuator/health`) | `curl http://localhost:8080/actuator/health`. **Limitação:** processo único |
 | RNF05 | Modificabilidade | ADR 0001, ADR 0002 | módulos com pacote `api`; sem ciclos | `ArquiteturaTest` |

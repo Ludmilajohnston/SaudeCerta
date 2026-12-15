@@ -16,6 +16,7 @@
     <modules>
         <module>componentes/validador-cpf</module>
         <module>Projeto</module>
+        <module>servicos/auditoria-servico</module>
         <module>exemplos/verificador-cpf</module>
     </modules>
 </project>

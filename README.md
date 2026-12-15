@@ -82,6 +82,7 @@ O repositório tem três projetos Maven, ligados pelo `pom.xml` da raiz:
 | `componentes/validador-cpf` | componente reutilizável de CPF (PF-3, ADR 0014) |
 | `Projeto` | o SaúdeCerta |
 | `exemplos/verificador-cpf` | segundo projeto que reutiliza o componente |
+| `servicos/auditoria-servico` | serviço de auditoria extraído do monólito (PF-1, ADR 0015) |
 
 ```
 mvn install                  # na raiz: compila e testa os três, na ordem certa
