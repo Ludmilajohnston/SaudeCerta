@@ -17,7 +17,7 @@ Requisito → decisão → componente/tática → como se verifica. A numeraçã
 | RF09 | Solicitar exames (RN04) | ADR 0002 | `SolicitacaoDeExame`, `SolicitacaoDeExameRepositorio`, `ExameService`, `ExameController` | `SolicitacaoDeExameTest` |
 | RF10 | Consultar histórico do paciente | ADR 0006 | `ProntuarioService.doPaciente` | `ProntuarioServiceTest.consultaHistoricoDoPacienteEAudita` |
 | RF11 | Autenticar usuários e aplicar perfis (RN06) | ADR 0004, ADR 0005, ADR 0010 | `AuthController`, `SecurityConfig`, `PortalController` | `FluxoDaClinicaTest.recusaSenhaErrada`, `FluxoDaClinicaTest.prontuarioRestritoAProfissionais`, `PortalDoPacienteTest.naoAcessaConsultaDeOutroPaciente`, `ConsultaPortalTest.pertenceSomenteAoProprioPaciente` |
-| RF12 | Registrar auditoria de acesso ao prontuário | ADR 0003 | `Auditoria`, `AuditoriaService` | `FluxoDaClinicaTest.leituraDeProntuarioEhAuditada` |
+| RF12 | Registrar auditoria de acesso ao prontuário | ADR 0013 | `Auditoria`, `AuditoriaService` | `FluxoDaClinicaTest.leituraDeProntuarioEhAuditada` |
 | RF13 | Gerar relatórios | ADR 0009 | `PainelService.relatorioDeConsultas`, `PeriodoDoRelatorio` | `PeriodoDoRelatorioTest.recusaPeriodoMaiorQueUmAno` |
 
 Funções além do documento: confirmar chegada do paciente (`Consulta.confirmarChegada`), resumo do dia (`PainelService`), portal do paciente (ADR 0010).
@@ -27,7 +27,7 @@ Funções além do documento: confirmar chegada do paciente (`Consulta.confirmar
 | ID | Atributo | Decisão | Componente / tática | Verificação |
 |---|---|---|---|---|
 | RNF01 | Segurança/Privacidade | ADR 0004 | RBAC por rota; administrador e recepção não leem prontuário | `FluxoDaClinicaTest.prontuarioRestritoAProfissionais` |
-| RNF02 | Auditabilidade | ADR 0003 | `Auditoria.registrar` em leitura e escrita | `FluxoDaClinicaTest.leituraDeProntuarioEhAuditada` |
+| RNF02 | Auditabilidade | ADR 0013 | `Auditoria.registrar` em leitura e escrita | `FluxoDaClinicaTest.leituraDeProntuarioEhAuditada` |
 | RNF03 | Desempenho (busca < 2 s) | — | consultas simples; junção de nomes em lote | Raio-X (medição manual). **Limitação:** sem paginação/índice |
 | RNF04 | Disponibilidade | — | healthcheck (`/actuator/health`) | `curl http://localhost:8080/actuator/health`. **Limitação:** processo único |
 | RNF05 | Modificabilidade | ADR 0001, ADR 0002 | módulos com pacote `api`; sem ciclos | `ArquiteturaTest` |
