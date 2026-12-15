@@ -72,3 +72,19 @@ docs/                        arquitetura, ADRs, rastreabilidade, requisições p
 - Marielli Macedo
 - Ronaldo Ângelo
 
+
+## Como compilar tudo
+
+O repositório tem três projetos Maven, ligados pelo `pom.xml` da raiz:
+
+| Pasta | O que é |
+|---|---|
+| `componentes/validador-cpf` | componente reutilizável de CPF (PF-3, ADR 0014) |
+| `Projeto` | o SaúdeCerta |
+| `exemplos/verificador-cpf` | segundo projeto que reutiliza o componente |
+
+```
+mvn install                  # na raiz: compila e testa os três, na ordem certa
+cd Projeto
+mvn spring-boot:run          # sobe o SaúdeCerta em http://localhost:8080
+```

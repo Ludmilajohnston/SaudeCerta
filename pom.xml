@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Agregador do repositorio: compila e testa todos os projetos na ordem certa.
+  Uso, na raiz do repositorio:  mvn install
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>br.edu.ifpa</groupId>
+    <artifactId>saudecerta-repositorio</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>SaudeCerta (repositorio)</name>
+
+    <modules>
+        <module>componentes/validador-cpf</module>
+        <module>Projeto</module>
+        <module>exemplos/verificador-cpf</module>
+    </modules>
+</project>
